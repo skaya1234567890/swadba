@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Айдина & Адель</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #ffffff;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background-color: #f9f5ed;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0d3c0;
+        }
+        header h1 { font-size: 2.5em; color: #1e1a16; margin-bottom: 10px; }
+        header p { font-size: 1.1em; color: #4a3b2f; font-style: italic; }
+        nav {
+            background-color: #f3efe8;
+            padding: 15px;
+            border-radius: 40px;
+            margin-bottom: 30px;
+            border: 1px solid #e2d8cd;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #2b2b2b;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 20px;
+            transition: all 0.25s ease;
+            border-radius: 30px;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: #fffaf2;
+            background-color: #1e1a16;
+        }
+        main { max-width: 800px; margin: 0 auto; }
+        
+        .contact-card {
+            background: white;
+            border: 1px solid #ece3d8;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+        h2 {
+            color: #1f1b17;
+            border-left: 5px solid #c7b28b;
+            padding-left: 18px;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        .contact-person {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 35px 0;
+        }
+        .person {
+            background: #fefbf7;
+            padding: 25px 35px;
+            border-radius: 20px;
+            min-width: 200px;
+            border: 1px solid #ece3d8;
+            transition: transform 0.2s;
+        }
+        .person:hover {
+            transform: translateY(-5px);
+            border-color: #c7b28b;
+        }
+        .person h3 {
+            color: #b8a177;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .person a {
+            color: #1e1a16;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3em;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .person a:hover {
+            color: #b8a177;
+        }
+        .person p {
+            color: #8b7a66;
+            font-size: 0.9em;
+        }
+        .info-note {
+            background: #f9f5ed;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            color: #5f5243;
+        }
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 40px;
+            color: #5f5243;
+            border-top: 1px solid #e8dfd3;
+            background-color: #fefbf7;
+            border-radius: 40px 40px 20px 20px;
+        }
+        @media (max-width: 768px) {
+            nav ul { flex-direction: column; align-items: center; gap: 10px; }
+            .contact-person { gap: 20px; }
+            .person { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Свяжитесь с нами</h1>
+        <p>Будем рады ответить на ваши вопросы</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="../index.html">Главная</a></li>
+            <li><a href="program.html">Описание</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="wishes.html">Пожелания</a></li>
+            <li><a href="contacts.html" class="active">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="contact-card">
+            <h2>📞 Наши контакты</h2>
+            
+            <div class="contact-person">
+                <div class="person">
+                    <h3>Айдина</h3>
+                    <a href="tel:+79872819605">+7 (987) 281-96-05</a>
+                    <p>Telegram / WhatsApp</p>
+                </div>
+                <div class="person">
+                    <h3>Адель</h3>
+                    <a href="tel:+79874091937">+7 (987) 409-19-37</a>
+                    <p>Telegram / WhatsApp</p>
+                </div>
+            </div>
+            
+            <div class="info-note">
+                <p>💡 <strong>По любым вопросам</strong> — можно позвонить или написать в мессенджеры.</p>
+                <p>📅 Если вы не можете присутствовать, пожалуйста, сообщите нам заранее.</p>
+                <p>❤️ С нетерпением ждём встречи!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Айдина и Адель | Ждем вас на нашей свадьбе</p>
+    </footer>
+</body>
+</html>

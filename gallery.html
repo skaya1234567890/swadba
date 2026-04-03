@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея | Айдина & Адель</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #ffffff;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background-color: #f9f5ed;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0d3c0;
+        }
+        header h1 { font-size: 2.5em; color: #1e1a16; margin-bottom: 10px; }
+        header p { font-size: 1.1em; color: #4a3b2f; font-style: italic; }
+        nav {
+            background-color: #f3efe8;
+            padding: 15px;
+            border-radius: 40px;
+            margin-bottom: 30px;
+            border: 1px solid #e2d8cd;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #2b2b2b;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 20px;
+            transition: all 0.25s ease;
+            border-radius: 30px;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: #fffaf2;
+            background-color: #1e1a16;
+        }
+        main { max-width: 1200px; margin: 0 auto; }
+        .gallery-intro {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #fefbf7;
+            border-radius: 20px;
+            border: 1px solid #ece3d8;
+        }
+        h2 {
+            color: #1f1b17;
+            border-left: 5px solid #c7b28b;
+            padding-left: 18px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* КРАСИВАЯ РАМКА ДЛЯ ФОТО */
+        .gallery-item {
+            position: relative;
+            background: #fefbf7;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Двойная рамка: внешняя бежевая, внутренняя белая */
+            border: 2px solid #e8dfd3;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+            border-color: #c7b28b;
+        }
+        
+        /* Внутренняя рамка для фото */
+        .img-frame {
+            padding: 12px;
+            background: white;
+            border-radius: 16px;
+            margin: 0;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.02);
+        }
+        
+        /* Декоративный элемент - уголки */
+        .gallery-item::before,
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #c7b28b;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item::before {
+            top: 12px;
+            left: 12px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .gallery-item::after {
+            bottom: 12px;
+            right: 12px;
+            border-left: none;
+            border-top: none;
+        }
+        .gallery-item:hover::before,
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            font-size: 0.95em;
+            color: #5f5243;
+            border-top: 1px solid #ece3d8;
+            background: white;
+            border-radius: 0 0 16px 16px;
+            font-style: italic;
+        }
+        
+        .love-story {
+            background: #fefbf7;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid #ece3d8;
+        }
+        .story-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .story-text { flex: 2; line-height: 1.8; }
+        .story-photo { flex: 1; text-align: center; }
+        .story-photo img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            border: 3px solid white;
+            outline: 1px solid #e8dfd3;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .modal.active { display: flex; }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border: 4px solid white;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .modal-close:hover { color: #c7b28b; }
+        
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 40px;
+            color: #5f5243;
+            border-top: 1px solid #e8dfd3;
+            background-color: #fefbf7;
+            border-radius: 40px 40px 20px 20px;
+        }
+        @media (max-width: 768px) {
+            nav ul { flex-direction: column; align-items: center; gap: 10px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .story-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Наша история в фотографиях</h1>
+        <p>Самые теплые и трогательные моменты</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="../index.html">Главная</a></li>
+            <li><a href="program.html">Описание</a></li>
+            <li><a href="gallery.html" class="active">Галерея</a></li>
+            <li><a href="wishes.html">Пожелания</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="gallery-intro">
+            <h2>📸 Наши любимые кадры</h2>
+            <p>Нажмите на любое фото, чтобы увеличить. Каждое изображение в элегантной рамке — как маленькое воспоминание.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="love-story">
+            <h2>💕 </h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p><strong>Тургенев</strong> — «Истинная любовь заключается не в словах и ласках, а в том, чтобы быть рядом, делить заботы и невзгоды жизни, поддерживать друг друга во всём»
+                    <p>С нетерпением ждём вас, чтобы разделить этот день с самыми близкими людьми.</p>
+                </div>
+                <div class="story-photo">
+                    <img src="../images/story.jpg" alt="Мы">
+                    <p><small> </small></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Айдина и Адель | Спасибо, что вы с нами ❤️</p>
+    </footer>
+
+    <div id="modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img id="modalImage" src="" alt="Увеличенное фото">
+    </div>
+
+    <script>
+        const galleryImages = [
+            { src: "../images/gallery1.jpg", caption: "		" },
+            { src: "../images/gallery2.jpg", caption: "		" },
+            { src: "../images/gallery3.jpg", caption: "		" },
+        ];
+        
+        function renderGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            if (!galleryGrid) return;
+            galleryGrid.innerHTML = '';
+            galleryImages.forEach(image => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <div class="img-frame">
+                        <img src="${image.src}" alt="${image.caption}" onerror="this.src='../images/placeholder.jpg'">
+                    </div>
+                    <div class="gallery-caption">${image.caption}</div>
+                `;
+                item.addEventListener('click', () => openModal(image.src, image.caption));
+                galleryGrid.appendChild(item);
+            });
+        }
+        
+        const modal = document.getElementById('modal');
+        const modalImage = document.getElementById('modalImage');
+        
+        function openModal(src, caption) {
+            modalImage.src = src;
+            modalImage.alt = caption;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.className === 'modal-close') {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', renderGallery);
+    </script>
+</body>
+</html>

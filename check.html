@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .ok { color: green; }
+        .error { color: red; }
+        img { max-width: 300px; border: 1px solid #ccc; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Диагностика фото</h1>
+    
+    <h2>Проверка папки images:</h2>
+    <div id="result"></div>
+    
+    <script>
+        const testImages = [
+            'images/hero.jpg',
+            'images/story.jpg', 
+            'images/gallery1.jpg',
+            'images/gallery2.jpg',
+            'images/gallery3.jpg'
+        ];
+        
+        const resultDiv = document.getElementById('result');
+        
+        testImages.forEach(src => {
+            const img = new Image();
+            img.onload = () => {
+                resultDiv.innerHTML += `<p class="ok">✅ ${src} - найдено!</p>`;
+                resultDiv.innerHTML += `<img src="${src}">`;
+            };
+            img.onerror = () => {
+                resultDiv.innerHTML += `<p class="error">❌ ${src} - НЕ НАЙДЕНО! Проверьте имя файла и путь</p>`;
+            };
+            img.src = src;
+        });
+    </script>
+</body>
+</html>
